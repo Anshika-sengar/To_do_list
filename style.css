@@ -1,141 +1,63 @@
-@import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap');
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
 body{
-    font-family: "Jost", sans-serif;
+    font-family: Arial;
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 100vh;
-    background: url(background.jpeg)
-    no-repeat center center/cover;
-}
-.empty-image {
-    width: 200px;   /* set your desired width */
-    height: 200px;  /* set your desired height */
-    object-fit: contain; /* keeps aspect ratio inside box */ 
-}
-.container{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    height: 100;
-    padding: 0 20px;
 
-}
-.todo-app{
-    width: 100%;
-    max-width: 400px;
-    padding: 2rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 30px;
-    color: #fff;
-    border-radius: 20px;
-    box-shadow: 0 0 100px rgba(0,0,0,0.5);
-    border: 3px solid rgba(255,255,255,0.18);
-    backdrop-filter: blur(10px);
+    /* Background image */
+    background-image: url('background.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 
+    /* IMPORTANT fixes */
+    height: 100vh;     /* full screen */
+    margin: 0;         /* remove default space */
 }
-.todo-app h1{
-    font-size: 2rem;
+#main-heading{
+    text-align: center;
 }
-.input-area{
-    display: flex;
-    justify-content: space-around;
+/* Main box */
+.main-container{
+    background-color: rgba(255,255,255,0.2); /* very light */
+    backdrop-filter: blur(5px); /* glass effect */
+    padding: 20px;
+    border-radius: 10px;
+    width: 500px;
+}
+
+/* Center grid content */
+.grid-container{
+    display: grid;
+    grid-template-columns: 200px 150px 100px;
+   column-gap: 10px;
+    row-gap: 10px;
+    margin-top: 10px;
     align-items: center;
-    width:100%;
+
+    justify-content: center; /* important */
 }
-.input-area input{
-    flex: 1;
-    padding: 10px 17px;
-    font-size: 1.1rem;
+#todo-input,  #todo-date{
+    font-size: 15px;
+   padding: 10px 5px;
+}
+
+.btn-todo{
+    background-color: green;
+    color: white;
     border: none;
-    outline: none;
-    border-radius: 22px;
-    background: rgba(255,194,209,0.3);
-    color: #dbdbdb;
-}
-.input-area input::placeholder{
-    color: #bcbcbc;
-
-}
-.input-area button{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-left: 10px;
-    padding: 8px;
-    border-radius: 50%;
-    color: #fff;
-    font-size: 1.1rem;
-    background:rgba(255,194,209,0.3);
-    border: 2px solid rgba(255,255,255,0.18);
-    cursor:pointer;
-    transition: all 0.2s ease;
-}
-.input-area button:hover{
-    transform: scale(1.1);
-    background-color: #ff6f91;
-}
-.todos-container{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-#task-list{
-    width: 100%;
-}
-#task-list li{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: rgba(255,194,289,0.3);
-    margin-bottom: 10px;
-    padding: 8px 10px;
-    border-radius: 30px;
-    font-size: 1.2rem;
-    color: #fff;
-    position: relative;
-    transition: box-shadow 0.2s ease;
-
-}
-
-#task-list li:hover{
-    box-shadow:0 0 10px rgba(0,0,0,0.1);
-}
-#task-list li .checkbox{
-    min-width: 20px;
-    height: 20px;
-    border: 2px solid rgba(255,255,255,0.3);
-    background: transparent;
-    border-radius: 50%;
-    appearance: none;
+    border-radius: 10px;
+    padding: 15px 0px;
     cursor: pointer;
-    transition: all 0.2s ease;
+}
 
-}
-#task-list li.checkbox:checked{
-    background: #ff6f91;
-    transform: scale(1.1);
 
+.btn-delete{
+    background-color: maroon;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 15px 0px;
+    cursor: pointer;
 }
-#task-list li.checkbox:checked::before{
-    content: '\2713';
-    color: #fff;
-    display: flex;
-    justify-content: center;
-    font-size: 1rem;
-    align-items: center;
-}
-#task-list li span{
-    flex: 1;
-    margin-left: 10px;
-    word-wrap: break-word;
-}
+
